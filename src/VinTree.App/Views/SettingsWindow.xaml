@@ -1,0 +1,304 @@
+<Window x:Class="VinTree.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:controls="clr-namespace:VinTree.App.Views.Controls"
+        Title="Ajustes de CMPROYECTOSDESK"
+        Width="560"
+        Height="700"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="False"
+        Background="{DynamicResource ApplicationBackgroundBrush}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        FontFamily="{DynamicResource VinTree.FontFamily}">
+
+    <Window.Resources>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,18,0,8" />
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,10,0,3" />
+        </Style>
+
+        <Style x:Key="FieldHint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Opacity" Value="0.65" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,3,0,0" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20,16,20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="0,0,12,0">
+            <StackPanel>
+
+                <!-- ==================== Panel (§2) ==================== -->
+                <TextBlock Text="Panel" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
+
+                <TextBlock Text="Borde de la pantalla" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="EdgeBox">
+                    <ComboBoxItem Content="Izquierdo" />
+                    <ComboBoxItem Content="Derecho" />
+                </ComboBox>
+
+                <TextBlock Text="Monitor" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="MonitorBox" DisplayMemberPath="Label" />
+
+                <TextBlock Text="Comportamiento" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="ModeBox">
+                    <ComboBoxItem Content="Automático: aparece al tocar el borde" />
+                    <ComboBoxItem Content="Fijado: siempre visible" />
+                    <ComboBoxItem Content="Flotante: solo con el atajo" />
+                </ComboBox>
+
+                <TextBlock x:Name="WidthLabel" Text="Ancho" Style="{StaticResource FieldLabel}" />
+                <Slider x:Name="WidthSlider"
+                        Minimum="220"
+                        Maximum="720"
+                        TickFrequency="10"
+                        IsSnapToTickEnabled="True"
+                        ValueChanged="OnWidthChanged" />
+                <TextBlock Style="{StaticResource FieldHint}"
+                           Text="También puedes arrastrar el borde interior del panel para cambiarlo." />
+
+                <!-- ==================== Aparición (§17) ==================== -->
+                <TextBlock Text="Aparición" Style="{StaticResource SectionTitle}" />
+
+                <CheckBox x:Name="EdgeActivationBox"
+                          Content="Aparecer al llevar el ratón al borde" />
+                <TextBlock Style="{StaticResource FieldHint}"
+                           Text="Si lo desactivas, el panel solo se abrirá con el atajo global o desde el icono del área de notificación." />
+
+                <TextBlock x:Name="HotZoneLabel" Text="Anchura de la zona sensible" Style="{StaticResource FieldLabel}" />
+                <Slider x:Name="HotZoneSlider"
+                        Minimum="2"
+                        Maximum="10"
+                        TickFrequency="1"
+                        IsSnapToTickEnabled="True"
+                        ValueChanged="OnHotZoneChanged" />
+
+                <TextBlock x:Name="ShowDelayLabel" Text="Retardo antes de aparecer" Style="{StaticResource FieldLabel}" />
+                <Slider x:Name="ShowDelaySlider"
+                        Minimum="0"
+                        Maximum="1000"
+                        TickFrequency="10"
+                        IsSnapToTickEnabled="True"
+                        ValueChanged="OnShowDelayChanged" />
+
+                <TextBlock x:Name="HideDelayLabel" Text="Retardo antes de ocultarse" Style="{StaticResource FieldLabel}" />
+                <Slider x:Name="HideDelaySlider"
+                        Minimum="0"
+                        Maximum="3000"
+                        TickFrequency="25"
+                        IsSnapToTickEnabled="True"
+                        ValueChanged="OnHideDelayChanged" />
+
+                <TextBlock x:Name="AnimationLabel" Text="Velocidad de la animación" Style="{StaticResource FieldLabel}" />
+                <Slider x:Name="AnimationSlider"
+                        Minimum="0"
+                        Maximum="600"
+                        TickFrequency="10"
+                        IsSnapToTickEnabled="True"
+                        ValueChanged="OnAnimationChanged" />
+                <TextBlock Style="{StaticResource FieldHint}"
+                           Text="A cero, el panel aparece de golpe. Si tienes las animaciones desactivadas en Windows, VinTree lo respeta aunque aquí pongas otro valor." />
+
+                <CheckBox x:Name="LiveThumbnailsBox"
+                          Margin="0,14,0,0"
+                          Content="Vista previa en vivo al pasar el ratón" />
+                <TextBlock Style="{StaticResource FieldHint}"
+                           Text="Enseña, al lado del panel, lo que hay dentro de la ventana de esa fila. Solo aparece en las filas con una ventana abierta; en las demás no se enseña nada. Un clic en la vista previa trae esa ventana al frente." />
+
+                <TextBlock x:Name="ThumbnailDelayLabel" Text="Retardo de la vista previa" Style="{StaticResource FieldLabel}" />
+                <Slider x:Name="ThumbnailDelaySlider"
+                        Minimum="100"
+                        Maximum="1500"
+                        TickFrequency="50"
+                        IsSnapToTickEnabled="True"
+                        ValueChanged="OnThumbnailDelayChanged" />
+
+                <TextBlock Text="Atajo global" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="HotkeyBox" Padding="6,5" />
+                <TextBlock Style="{StaticResource FieldHint}"
+                           Text="Formato: Ctrl+Alt+Space, Win+Shift+V, Ctrl+Alt+F12… Necesita al menos un modificador. Si otra aplicación ya lo tiene, VinTree te avisará y seguirá funcionando sin él." />
+
+                <!-- ============= Entorno común de datos ============= -->
+                <TextBlock Text="Entorno común de datos" Style="{StaticResource SectionTitle}" />
+
+                <TextBlock Text="Dirección base" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="EnvironmentUrlBox" Padding="6,5" />
+
+                <TextBlock Text="Proyecto" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="EnvironmentProjectBox" Padding="6,5" />
+                <TextBlock Style="{StaticResource FieldHint}"
+                           Text="Identificador del proyecto cuyo sidebar quieres en el panel. Es el que aparece en la dirección: en …/projects/cmeducativa-1/… el identificador es «cmeducativa-1»." />
+                <TextBlock Style="{StaticResource FieldHint}"
+                           Text="No hace falta escribirlo a mano: el botón de cambio de proyecto, junto a la barra ENTORNO COMÚN DE DATOS, lo rellena con la lista que devuelve tu entorno." />
+                <TextBlock Style="{StaticResource FieldHint}"
+                           Text="Los módulos que aparecen bajo esa barra se leen del menú lateral del propio proyecto, así que son exactamente los que tú ves en él, incluidos los propios de tu instalación. Si activas o quitas alguno en CMPROYECTOSBIM, haz clic derecho en la barra y elige «Volver a leer los módulos del proyecto». No se hace solo: tus cambios en esa rama son tuyos y no se pisan sin permiso." />
+
+                <!-- Sesión del entorno. Se dice qué hay guardado y cómo quitarlo: es lo
+                     único que VinTree conserva de una cuenta ajena, y conviene que el
+                     usuario lo tenga a la vista y no escondido. -->
+                <TextBlock Text="Sesión" Style="{StaticResource FieldLabel}" />
+                <TextBlock x:Name="SessionStateText"
+                           Style="{StaticResource FieldHint}"
+                           Margin="0,0,0,8" />
+                <ui:Button x:Name="SignOutButton"
+                           Content="Cerrar sesión en el entorno"
+                           Appearance="Secondary"
+                           Padding="14,6"
+                           HorizontalAlignment="Left"
+                           Click="OnSignOutEnvironment" />
+                <TextBlock Style="{StaticResource FieldHint}"
+                           Text="De CMPROYECTOSBIM no se guarda ni tu usuario ni tu contraseña: solo la sesión que abre el navegador incrustado, igual que cualquier navegador." />
+                <TextBlock Style="{StaticResource FieldHint}"
+                           Text="Si tu servidor pide además una contraseña propia y elegiste recordarla, esa sí se guarda, cifrada con tu cuenta de Windows: solo se puede descifrar desde este usuario y este equipo. Cerrar sesión borra las dos cosas." />
+
+                <!-- ==================== Apariencia (§3) ==================== -->
+                <TextBlock Text="Apariencia" Style="{StaticResource SectionTitle}" />
+
+                <CheckBox x:Name="UseCustomColorsBox"
+                          Content="Usar mis propios colores"
+                          Checked="OnCustomColorsToggled"
+                          Unchecked="OnCustomColorsToggled" />
+                <TextBlock Style="{StaticResource FieldHint}"
+                           Text="Sin marcar, VinTree sigue el modo claro u oscuro de Windows y su color de énfasis." />
+
+                <StackPanel x:Name="CustomColorsPanel" Margin="0,4,0,0">
+                    <controls:ColorField x:Name="HeaderColorField"
+                                         Label="Cabecera y pie"
+                                         Hint="La franja del título y la de los botones inferiores."
+                                         Presets="#FF000000 #FF161616 #FF1F1F1F #FF102A43 #FF1B2A22 #FF2A1B2A #FFEDEDED #FFFFFFFF" />
+
+                    <controls:ColorField x:Name="BodyColorField"
+                                         Label="Cuerpo"
+                                         Hint="El fondo sobre el que se dibuja el árbol."
+                                         Presets="#FF000000 #FF0D0D0D #FF141414 #FF0B1929 #FF101A12 #FF1A1020 #FFF6F6F6 #FFFFFFFF" />
+
+                    <controls:ColorField x:Name="TextColorField"
+                                         Label="Texto"
+                                         Hint="Los nombres y las etiquetas. El texto secundario se deriva de este con menos intensidad."
+                                         Presets="#FFFFFFFF #FFF2F2F2 #FFD8D8D8 #FFB8C4CE #FFE8D9A0 #FF202020 #FF000000" />
+
+                    <controls:ColorField x:Name="AccentColorField"
+                                         Label="Énfasis"
+                                         Hint="Selección, destino de arrastre y elementos activos."
+                                         Presets="#FF0078D4 #FF107C10 #FFC42B1C #FF8764B8 #FFCA5010 #FF00838F #FF5D5A58" />
+
+                    <TextBlock x:Name="OpacityLabel" Text="Opacidad del panel" Style="{StaticResource FieldLabel}" />
+                    <Slider x:Name="OpacitySlider"
+                            Minimum="60"
+                            Maximum="100"
+                            TickFrequency="1"
+                            IsSnapToTickEnabled="True"
+                            ValueChanged="OnOpacityChanged" />
+                    <TextBlock Style="{StaticResource FieldHint}"
+                               Text="Al 100 % el color es exactamente el elegido. Por debajo se deja ver el desenfoque de lo que hay detrás, lo que tiñe ligeramente el panel con los colores de la ventana de abajo." />
+                </StackPanel>
+
+                <!-- ==================== Arranque (§24) ==================== -->
+                <TextBlock Text="Arranque" Style="{StaticResource SectionTitle}" />
+
+                <CheckBox x:Name="StartWithWindowsBox" Content="Iniciar VinTree con Windows" />
+
+                <TextBlock Text="Al iniciar" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="StartupPolicyBox">
+                    <ComboBoxItem Content="Abrir solo el panel" />
+                    <ComboBoxItem Content="Restaurar los recursos que estaban activos" />
+                    <ComboBoxItem Content="No restaurar nada" />
+                    <ComboBoxItem Content="Preguntar" />
+                </ComboBox>
+
+                <!-- ==================== Recursos (§13, §20) ==================== -->
+                <TextBlock Text="Recursos" Style="{StaticResource SectionTitle}" />
+
+                <TextBlock Text="Si el recurso ya está abierto" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="OpenBehaviorBox">
+                    <ComboBoxItem Content="Traerlo al frente" />
+                    <ComboBoxItem Content="Abrir otra instancia" />
+                    <ComboBoxItem Content="Preguntar" />
+                </ComboBox>
+
+                <TextBlock x:Name="CloseTimeoutLabel" Text="Espera al cerrar" Style="{StaticResource FieldLabel}" />
+                <Slider x:Name="CloseTimeoutSlider"
+                        Minimum="1"
+                        Maximum="60"
+                        TickFrequency="1"
+                        IsSnapToTickEnabled="True"
+                        ValueChanged="OnCloseTimeoutChanged" />
+                <TextBlock Style="{StaticResource FieldHint}"
+                           Text="Tiempo que VinTree espera a que un programa se cierre antes de avisarte de que sigue abierto. Si tiene un documento sin guardar, estará esperando tu respuesta." />
+
+                <Border Margin="0,16,0,0"
+                        Padding="12"
+                        CornerRadius="6"
+                        Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                    <StackPanel>
+                        <CheckBox x:Name="AllowForceCloseBox"
+                                  Content="Permitir el cierre forzado de programas" />
+                        <TextBlock Style="{StaticResource FieldHint}"
+                                   Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                                   Text="El cierre forzado termina el proceso de golpe: se pierde todo lo que no esté guardado y no hay diálogo de confirmación del programa. VinTree seguirá pidiéndote confirmación cada vez, pero el riesgo es real. Déjalo desactivado salvo que sepas por qué lo necesitas." />
+                    </StackPanel>
+                </Border>
+
+                <!-- ==================== Datos ==================== -->
+                <TextBlock Text="Datos" Style="{StaticResource SectionTitle}" />
+
+                <CheckBox x:Name="ConvertLinksBox"
+                          Content="Convertir los vínculos de ventana en guardados" />
+                <TextBlock Style="{StaticResource FieldHint}"
+                           Text="Al vincular la ventana de un programa, el vínculo depende de que esa ventana exista. Con esto activado, VinTree mira qué tiene dentro mientras está abierto —el documento, la carpeta del proyecto— y deja la fila apuntando a esa ruta: ya no se pierde al cerrar el programa, y al pulsarla se abre con su programa y lo que tenía dentro." />
+
+                <TextBlock Text="Guardado automático" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="AutoSaveBox">
+                    <ComboBoxItem Content="Cada 10 minutos" />
+                    <ComboBoxItem Content="Cada 30 minutos" />
+                    <ComboBoxItem Content="Cada hora" />
+                    <ComboBoxItem Content="Solo al cerrarse un programa" />
+                </ComboBox>
+                <TextBlock Style="{StaticResource FieldHint}"
+                           Text="De los programas vinculados se guarda con qué estaban arrancados, para poder reabrirlos tal y como los tenías aunque se cierren. Eso se guarda siempre en cuanto el programa se cierra; esta opción añade un guardado periódico por si VinTree no llega a enterarse de ese cierre —un cuelgue, un corte de luz—. Se reescribe la misma ficha, no se acumulan copias." />
+
+                <TextBlock x:Name="DataPathText" Style="{StaticResource FieldHint}" Margin="0,16,0,0" />
+                <ui:Button Content="Abrir la carpeta de datos"
+                           Appearance="Secondary"
+                           Margin="0,8,0,0"
+                           Padding="12,6"
+                           Click="OnOpenDataFolder" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,16,0,0">
+            <ui:Button Content="Restablecer"
+                       Appearance="Secondary"
+                       Padding="14,6"
+                       ToolTip="Vuelve a los valores de fábrica sin guardar todavía"
+                       Click="OnReset" />
+            <ui:Button Content="Cancelar"
+                       Appearance="Secondary"
+                       IsCancel="True"
+                       Margin="8,0,0,0"
+                       Padding="16,6"
+                       Click="OnCancel" />
+            <ui:Button Content="Guardar"
+                       Appearance="Primary"
+                       IsDefault="True"
+                       Margin="8,0,0,0"
+                       Padding="16,6"
+                       Click="OnSave" />
+        </StackPanel>
+    </Grid>
+</Window>

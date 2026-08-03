@@ -1,0 +1,41 @@
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MVVM -->
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+
+    <!-- Hosting, DI, configuración y registro -->
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="9.0.18" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.18" />
+    <PackageVersion Include="Serilog.Extensions.Hosting" Version="9.0.0" />
+    <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
+    <PackageVersion Include="Serilog.Sinks.Debug" Version="3.0.0" />
+
+    <!-- Persistencia -->
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="9.0.18" />
+
+    <!-- Interfaz -->
+    <!-- WPF-UI aporta los estilos Fluent, los iconos Fluent System Icons y el icono de
+         bandeja, así que no hace falta H.NotifyIcon (cuya versión actual exige .NET 10). -->
+    <PackageVersion Include="WPF-UI" Version="4.3.0" />
+
+    <!-- Navegador incrustado para el inicio de sesión en el entorno común de datos. La
+         versión del paquete acompaña a la del runtime instalado en este equipo (150.0.4078);
+         el runtime se actualiza solo con Windows y es compatible hacia atrás. -->
+    <PackageVersion Include="Microsoft.Web.WebView2" Version="1.0.4078.44" />
+
+    <!-- DPAPI, para cifrar la contraseña del servidor con la cuenta de Windows del usuario.
+         En .NET 9 no viene en el marco compartido: hay que referenciarla. -->
+    <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="9.0.18" />
+
+    <!-- Pruebas -->
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+
+</Project>

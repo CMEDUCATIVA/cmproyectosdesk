@@ -1,0 +1,202 @@
+<Window x:Class="VinTree.App.Views.PanelWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:views="clr-namespace:VinTree.App.Views"
+        Title="CMPROYECTOSDESK"
+        Width="320"
+        Height="600"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="True"
+        AllowsTransparency="False"
+        Background="Transparent"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="Grayscale"
+        FontFamily="{DynamicResource VinTree.FontFamily}"
+        FontSize="{DynamicResource VinTree.BaseFontSize}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+
+    <!-- El deslizamiento se anima sobre este contenedor, no sobre la ventana: mover la
+         ventana fotograma a fotograma con SetWindowPos produce un arrastre visible, y
+         animar Window.Opacity exige AllowsTransparency, que rompe el acrílico. -->
+    <Border x:Name="PanelRoot"
+            Background="{DynamicResource VinTree.PanelBackground}"
+            BorderBrush="{DynamicResource VinTree.PanelBorder}"
+            BorderThickness="1"
+            RenderTransformOrigin="0,0">
+        <Border.RenderTransform>
+            <TranslateTransform x:Name="SlideTransform" X="0" />
+        </Border.RenderTransform>
+
+        <Grid Margin="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Tirador de ancho: franja fina en el borde interior del panel. Va el último
+                 del Grid para quedar por encima del contenido, y ocupa las tres filas para
+                 que se pueda agarrar a cualquier altura. -->
+            <Thumb x:Name="ResizeGrip"
+                   Grid.RowSpan="3"
+                   Panel.ZIndex="10"
+                   Width="6"
+                   HorizontalAlignment="Right"
+                   Cursor="SizeWE"
+                   ToolTip="Arrastra para cambiar el ancho del panel"
+                   DragDelta="OnResizeGripDragDelta"
+                   DragCompleted="OnResizeGripDragCompleted">
+                <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                        <Border x:Name="GripSurface" Background="Transparent">
+                            <!-- Marca discreta que solo se insinúa al acercar el ratón: el
+                                 tirador tiene que ser descubrible sin ser un elemento más
+                                 compitiendo por la atención. -->
+                            <Rectangle x:Name="GripLine"
+                                       Width="2"
+                                       Height="34"
+                                       RadiusX="1"
+                                       RadiusY="1"
+                                       Opacity="0"
+                                       Fill="{DynamicResource TextFillColorSecondaryBrush}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="GripLine" Property="Opacity" Value="0.7" />
+                            </Trigger>
+                            <Trigger Property="IsDragging" Value="True">
+                                <Setter TargetName="GripLine" Property="Opacity" Value="1" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Thumb.Template>
+            </Thumb>
+
+            <!-- Cabecera. Lleva su propio fondo para que el usuario pueda distinguirla del
+                 cuerpo con un color distinto (§3, personalización). -->
+            <Border Grid.Row="0" Background="{DynamicResource VinTree.PanelHeaderBackground}">
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                    <!-- Hueco del mismo ancho que el botón de la derecha. Es lo que hace
+                         que el título quede centrado respecto al panel entero, y no
+                         respecto al espacio que sobra, sin llegar a solaparse con el botón
+                         por estrecho que se ponga el panel. -->
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Width="36" />
+
+                <!-- El nombre se encoge solo si el panel se estrecha, en vez de recortarse
+                     o empujar al botón. StretchDirection="DownOnly" impide que crezca por
+                     encima de su tamaño natural cuando sobra sitio.
+
+                     Los dos colores se calculan contra el fondo real de la cabecera, así
+                     que siguen leyéndose aunque el usuario la pinte de cualquier color. -->
+                <Viewbox Grid.Column="1"
+                         Stretch="Uniform"
+                         StretchDirection="DownOnly"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         Margin="6,0,6,0">
+                    <TextBlock x:Name="BrandText"
+                               FontSize="19"
+                               FontWeight="Bold"><Run
+                            Text="CMPROYECTOS"
+                            Foreground="{DynamicResource VinTree.BrandPrimary}" /><Run
+                            Text="DESK"
+                            Foreground="{DynamicResource VinTree.BrandAccent}" /></TextBlock>
+                </Viewbox>
+
+                <ui:Button x:Name="PinButton"
+                           Grid.Column="2"
+                           Width="36"
+                           Height="36"
+                           Padding="0"
+                           Appearance="Secondary"
+                           ToolTip="Fijar el panel para que no se oculte"
+                           Click="OnPinClicked">
+                    <ui:SymbolIcon x:Name="PinIcon" Symbol="Pin24" FontSize="16" />
+                </ui:Button>
+            </Grid>
+            </Border>
+
+            <!-- Árbol jerárquico de ramas y recursos (§5) -->
+            <views:TreeExplorerView x:Name="TreeExplorer"
+                                    Grid.Row="1"
+                                    Margin="10,0,10,0" />
+
+            <!-- Pie: comparte color con la cabecera, son el mismo marco -->
+            <Border Grid.Row="2" Background="{DynamicResource VinTree.PanelHeaderBackground}">
+            <!-- Pie en una sola fila. Guardar e importar van sin texto: son dos acciones que
+                 se usan de tarde en tarde, y con la etiqueta puesta obligaban a partir el pie
+                 en dos filas y a robarle alto al árbol. El nombre completo lo dan al posar el
+                 ratón, y también lo lee el lector de pantalla. -->
+            <Grid x:Name="FooterActions" Margin="12,10,12,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <ui:Button Grid.Column="0"
+                           HorizontalAlignment="Stretch"
+                           Appearance="Secondary"
+                           Icon="{ui:SymbolIcon Settings24}"
+                           Content="Ajustes"
+                           ToolTip="Borde, monitor, tiempos, atajo y arranque"
+                           Click="OnSettingsClicked" />
+
+                <ui:Button Grid.Column="1"
+                           Margin="8,0,0,0"
+                           Appearance="Secondary"
+                           Icon="{ui:SymbolIcon Power24}"
+                           Content="Apagar"
+                           ToolTip="Salir de CMPROYECTOSDESK"
+                           Click="OnExitClicked" />
+
+                <!-- Los dibujos van como trazados y no como iconos de fuente para que el
+                     usuario pueda cambiarles el color: el relleno sigue al color de texto del
+                     panel, que es uno de los que se personalizan en Ajustes.
+                     El tamaño está medido sobre la propia captura del pie, no elegido a ojo:
+                     el dibujo de la rueda dentada ocupa 12 px de alto y el del encendido 10.
+                     El disquete llena todo su cuadro, así que va a 13; la nube es ancha y baja
+                     dentro del suyo, así que va a 15 para dar la misma altura. Puestos los dos
+                     al mismo número se veían de tamaños distintos. -->
+                <ui:Button Grid.Column="2"
+                           Margin="6,0,0,0"
+                           Padding="10,8"
+                           Appearance="Secondary"
+                           ToolTip="Guardar en un archivo tu configuración y todo lo vinculado"
+                           AutomationProperties.Name="Guardar configuración y pestañas"
+                           Command="{Binding ExportCommand}">
+                    <Path Width="13" Height="13"
+                          Stretch="Uniform"
+                          Fill="{DynamicResource TextFillColorPrimaryBrush}"
+                          Data="M0 1.5A1.5 1.5 0 0 1 1.5 0H3v5.5A1.5 1.5 0 0 0 4.5 7h7A1.5 1.5 0 0 0 13 5.5V0h.086a1.5 1.5 0 0 1 1.06.44l1.415 1.414A1.5 1.5 0 0 1 16 2.914V14.5a1.5 1.5 0 0 1-1.5 1.5H14v-5.5A1.5 1.5 0 0 0 12.5 9h-9A1.5 1.5 0 0 0 2 10.5V16h-.5A1.5 1.5 0 0 1 0 14.5z M3 16h10v-5.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5zm9-16H4v5.5a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5zM9 1h2v4H9z" />
+                </ui:Button>
+
+                <ui:Button Grid.Column="3"
+                           Margin="6,0,0,0"
+                           Padding="10,8"
+                           Appearance="Secondary"
+                           ToolTip="Restaurar una copia guardada. Sustituye lo que tengas ahora"
+                           AutomationProperties.Name="Importar configuración y pestañas"
+                           Command="{Binding ImportCommand}">
+                    <Path Width="15" Height="15"
+                          Stretch="Uniform"
+                          Fill="{DynamicResource TextFillColorPrimaryBrush}"
+                          Data="M8 2a5.53 5.53 0 0 0-3.594 1.342c-.766.66-1.321 1.52-1.464 2.383C1.266 6.095 0 7.555 0 9.318 0 11.366 1.708 13 3.781 13h8.906C14.502 13 16 11.57 16 9.773c0-1.636-1.242-2.969-2.834-3.194C12.923 3.999 10.69 2 8 2m2.354 5.146a.5.5 0 0 1-.708.708L8.5 6.707V10.5a.5.5 0 0 1-1 0V6.707L6.354 7.854a.5.5 0 1 1-.708-.708l2-2a.5.5 0 0 1 .708 0z" />
+                </ui:Button>
+            </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

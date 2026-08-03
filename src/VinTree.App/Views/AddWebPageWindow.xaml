@@ -1,0 +1,75 @@
+<Window x:Class="VinTree.App.Views.AddWebPageWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="Añadir página web"
+        Width="460"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="False"
+        Background="{DynamicResource ApplicationBackgroundBrush}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        FontFamily="{DynamicResource VinTree.FontFamily}">
+
+    <StackPanel Margin="20">
+        <TextBlock Text="Dirección"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,4" />
+        <TextBox x:Name="UrlBox"
+                 Padding="6,5"
+                 ToolTip="Si omites https://, VinTree lo añade por ti" />
+
+        <TextBlock Text="Nombre en el panel"
+                   FontWeight="SemiBold"
+                   Margin="0,14,0,4" />
+        <TextBox x:Name="NameBox"
+                 Padding="6,5"
+                 ToolTip="Este nombre no cambiará aunque cambie el título de la página" />
+
+        <Grid Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                <TextBlock Text="Navegador" FontWeight="SemiBold" Margin="0,0,0,4" />
+                <ComboBox x:Name="BrowserBox"
+                          DisplayMemberPath="DisplayName"
+                          SelectionChanged="OnBrowserChanged" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                <TextBlock Text="Perfil" FontWeight="SemiBold" Margin="0,0,0,4" />
+                <ComboBox x:Name="ProfileBox" />
+            </StackPanel>
+        </Grid>
+
+        <CheckBox x:Name="AppModeBox"
+                  Content="Abrir en modo aplicación (sin barra de direcciones)"
+                  Margin="0,14,0,0" />
+
+        <TextBlock x:Name="ErrorText"
+                   Margin="0,12,0,0"
+                   TextWrapping="Wrap"
+                   Visibility="Collapsed"
+                   Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,20,0,0">
+            <ui:Button Content="Cancelar"
+                       Appearance="Secondary"
+                       IsCancel="True"
+                       Padding="16,6"
+                       Click="OnCancel" />
+            <ui:Button Content="Añadir"
+                       Appearance="Primary"
+                       IsDefault="True"
+                       Margin="8,0,0,0"
+                       Padding="16,6"
+                       Click="OnAccept" />
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -1,0 +1,122 @@
+<Window x:Class="VinTree.App.Views.AddWindowWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="Agregar ventana abierta"
+        Width="620"
+        Height="560"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="False"
+        Background="{DynamicResource ApplicationBackgroundBrush}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        FontFamily="{DynamicResource VinTree.FontFamily}">
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Elige una ventana para vincularla al panel"
+                   FontSize="15"
+                   FontWeight="SemiBold" />
+
+        <TextBlock Grid.Row="1"
+                   Margin="0,4,0,12"
+                   TextWrapping="Wrap"
+                   Opacity="0.75"
+                   Text="VinTree recordará la ventana aunque la cierres: podrás volver a abrirla desde el panel." />
+
+        <Border Grid.Row="2"
+                CornerRadius="6"
+                BorderThickness="1"
+                BorderBrush="{DynamicResource ControlElevationBorderBrush}"
+                Background="{DynamicResource ControlFillColorDefaultBrush}">
+            <ListBox x:Name="WindowList"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     SelectionChanged="OnSelectionChanged"
+                     MouseDoubleClick="OnListDoubleClick">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="2,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Image Grid.Column="0"
+                                   Source="{Binding Icon}"
+                                   Width="20"
+                                   Height="20"
+                                   Margin="0,0,10,0"
+                                   VerticalAlignment="Center"
+                                   RenderOptions.BitmapScalingMode="HighQuality" />
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Title}"
+                                           TextTrimming="CharacterEllipsis"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Details}"
+                                           FontSize="11"
+                                           Opacity="0.65"
+                                           TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+
+                            <Border Grid.Column="2"
+                                    Margin="8,0,4,0"
+                                    Padding="7,2"
+                                    CornerRadius="8"
+                                    VerticalAlignment="Center"
+                                    Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                                <TextBlock Text="{Binding StateText}" FontSize="10" />
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <StackPanel Grid.Row="3" Margin="0,14,0,0">
+            <TextBlock Text="Nombre en el panel" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <TextBox x:Name="NameBox"
+                     Padding="6,5"
+                     ToolTip="Este nombre no cambiará aunque la ventana cambie de título" />
+            <TextBlock x:Name="HintText"
+                       Margin="0,6,0,0"
+                       FontSize="11"
+                       Opacity="0.7"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="4"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,16,0,0">
+            <ui:Button Content="Actualizar lista"
+                       Appearance="Secondary"
+                       Padding="14,6"
+                       Click="OnRefresh" />
+            <ui:Button Content="Cancelar"
+                       Appearance="Secondary"
+                       IsCancel="True"
+                       Margin="8,0,0,0"
+                       Padding="16,6"
+                       Click="OnCancel" />
+            <ui:Button x:Name="AcceptButton"
+                       Content="Vincular"
+                       Appearance="Primary"
+                       IsDefault="True"
+                       IsEnabled="False"
+                       Margin="8,0,0,0"
+                       Padding="16,6"
+                       Click="OnAccept" />
+        </StackPanel>
+    </Grid>
+</Window>

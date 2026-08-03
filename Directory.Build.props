@@ -1,0 +1,25 @@
+<Project>
+
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <NeutralLanguage>es-ES</NeutralLanguage>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Nombre comercial. Los ensamblados y la carpeta de datos siguen llamándose VinTree
+         para no dejar atrás la jerarquía de quien ya lo tenga instalado. -->
+    <Product>CMPROYECTOSDESK</Product>
+    <Company>CMproyectos</Company>
+    <Authors>CMproyectos</Authors>
+    <Version>0.1.0</Version>
+    <Copyright>Copyright © CMproyectos</Copyright>
+  </PropertyGroup>
+
+</Project>

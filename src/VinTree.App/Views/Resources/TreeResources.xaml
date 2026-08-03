@@ -1,0 +1,187 @@
+<!-- Estilos y conversores del panel del arbol.
+
+     Viven aparte de la vista a proposito: la vista describe QUE hay en pantalla y en que
+     orden; esto describe COMO se ve cada pieza. Mezclarlos hacia que para cambiar el color
+     de un boton hubiera que bajar por novecientas lineas de disposicion.
+
+     Las plantillas de fila se quedan en la vista y no aqui, y no es un descuido: llevan
+     dentro controladores de eventos —el cuadro de edicion del nombre— y esos no pueden
+     vivir en un diccionario suelto sin darle codigo propio. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                    xmlns:conv="clr-namespace:VinTree.App.Views.Converters">
+
+        <conv:BooleanToVisibilityConverter x:Key="BoolToVisible" />
+        <conv:InverseBooleanToVisibilityConverter x:Key="BoolToCollapsed" />
+        <conv:CountToVisibilityConverter x:Key="CountToVisible" />
+        <conv:ResourceStateToBrushConverter x:Key="StateToBrush" />
+        <conv:ResourceStateToChipForegroundConverter x:Key="StateToChipText" />
+        <conv:ResourceStateToTextConverter x:Key="StateToText" />
+        <conv:NullToVisibilityConverter x:Key="NotNullToVisible" />
+        <conv:NullToVisibleConverter x:Key="NullToVisible" />
+        <conv:ZeroToVisibilityConverter x:Key="ZeroToVisible" />
+        <conv:EmptyStringToVisibilityConverter x:Key="EmptyToVisible" />
+
+        <!-- Botón de vincular ventana.
+             Borde discontinuo a propósito: es el lenguaje de «aquí falta algo por poner»,
+             el mismo de las zonas donde se sueltan archivos. Un botón sólido se leería como
+             una fila más del árbol y se confundiría con los recursos ya vinculados. -->
+        <Style x:Key="LinkWindowButton" TargetType="Button">
+            <!-- El nombre accesible se declara aquí porque el contenido va dentro de la
+                 plantilla: sin él, los lectores de pantalla anunciarían un botón sin
+                 nombre. -->
+            <Setter Property="AutomationProperties.Name" Value="Vincular ventana" />
+            <Setter Property="Margin" Value="0,4,10,8" />
+            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid SnapsToDevicePixels="True">
+                            <!-- El relleno va aparte del trazo: así el fondo del paso del
+                                 ratón queda por debajo de la línea discontinua y no la
+                                 pisa en los huecos. -->
+                            <Border x:Name="Fill" CornerRadius="6" Background="Transparent" />
+
+                            <!-- El trazo cortado. Con un Rectangle y no con el borde de un
+                                 Border porque BorderThickness no admite discontinuidad: la
+                                 única forma de tener guiones reales es dibujar la línea. -->
+                            <Rectangle x:Name="Edge"
+                                       RadiusX="6" RadiusY="6"
+                                       StrokeThickness="1.4"
+                                       StrokeDashArray="3 3"
+                                       StrokeDashCap="Round"
+                                       Stroke="{DynamicResource TextFillColorTertiaryBrush}" />
+
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Center"
+                                        Margin="{TemplateBinding Padding}">
+                                <ui:SymbolIcon x:Name="Glyph" Symbol="Target24" FontSize="14" />
+                                <TextBlock x:Name="Caption"
+                                           Text="Vincular ventana"
+                                           Margin="7,0,0,0"
+                                           FontSize="12"
+                                           VerticalAlignment="Center" />
+                                <TextBlock x:Name="Plus"
+                                           Text="+"
+                                           Margin="6,0,0,0"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fill" Property="Background" Value="#14FFFFFF" />
+                                <Setter TargetName="Edge" Property="Stroke"
+                                        Value="{DynamicResource VinTree.Accent}" />
+                                <Setter Property="Foreground"
+                                        Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Fill" Property="Background" Value="#22FFFFFF" />
+                            </Trigger>
+
+                            <!-- Mientras se está señalando, el botón cuenta qué hacer y
+                                 pasa a ser el botón de cancelar: es el único sitio de la
+                                 pantalla donde el usuario sabe que puede volver. -->
+                            <DataTrigger Binding="{Binding DataContext.IsPickingWindow,
+                                         RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                         Value="True">
+                                <Setter TargetName="Caption" Property="Text"
+                                        Value="Señala una ventana · Esc cancela" />
+                                <Setter TargetName="Glyph" Property="Symbol" Value="Dismiss24" />
+                                <Setter TargetName="Plus" Property="Visibility" Value="Collapsed" />
+                                <Setter TargetName="Edge" Property="Stroke"
+                                        Value="{DynamicResource VinTree.Accent}" />
+                                <Setter Property="Foreground"
+                                        Value="{DynamicResource VinTree.Accent}" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Caja de texto sin marco.
+             El estilo de la librería dibuja un recuadro y, al enfocarse, una línea de
+             acento debajo. En un panel de 320 px con la barra de botones justo debajo, esas
+             líneas cargan la cabecera sin aportar nada: el icono de la lupa y el texto de
+             ayuda ya dicen que ahí se escribe. -->
+        <Style x:Key="FlatTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="CaretBrush" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="SelectionBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <!-- El contenedor del texto es un Decorator y no un ScrollViewer a
+                             propósito. WPF admite ambos como PART_ContentHost, pero el
+                             visor arrastra el estilo implícito de la librería —y con él
+                             los dos bordes, superior e inferior, que ensuciaban la
+                             cabecera—. El Decorator no tiene plantilla ni estilo que
+                             heredar, así que no puede pintar nada. -->
+                        <Decorator x:Name="PART_ContentHost"
+                                   Margin="{TemplateBinding Padding}" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Estilo compartido de los botones de las columnas de acción. Tamaño fijo: es lo
+             que mantiene la rejilla alineada fila a fila. -->
+        <!-- Botones de acción de la fila.
+             Llevan plantilla propia y no la de la librería. Medido sobre este panel: al
+             pasar el ratón, la plantilla de la librería repinta **los 1156 píxeles** del
+             botón con un bloque de fondo sólido, y al pulsar lo desvanece con una
+             animación. Sobre acrílico eso se ve como un destello, y en una rejilla de
+             botones de 22 px pegados unos a otros, como un parpadeo continuo.
+             Aquí solo se dibuja el icono y lo único que cambia es su color: no hay fondo
+             que aparezca, ni animación, ni capa que componer. -->
+        <Style x:Key="RowActionButton" TargetType="ui:Button">
+            <Setter Property="Width" Value="22" />
+            <Setter Property="Height" Value="22" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ui:Button">
+                        <!-- El fondo transparente sí recibe el ratón: sin él solo sería
+                             pulsable el trazo del icono y habría que apuntar al píxel. -->
+                        <Border Background="Transparent" SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground"
+                                        Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Foreground"
+                                        Value="{DynamicResource VinTree.Accent}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground"
+                                        Value="{DynamicResource TextFillColorDisabledBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+</ResourceDictionary>

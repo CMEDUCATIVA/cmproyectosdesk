@@ -1,0 +1,32 @@
+# Salidas de compilación — nunca deben sincronizarse a la nube ni versionarse
+bin/
+obj/
+[Bb]uild/
+[Pp]ublish/
+artifacts/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Resultados de pruebas
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+coverage*.json
+coverage*.xml
+
+# Base de datos local y registros generados durante el desarrollo
+*.db
+*.db-shm
+*.db-wal
+logs/
+*.log
+
+# Temporales del sistema
+Thumbs.db
+desktop.ini
