@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <RootNamespace>CMPROYECTOSDESK.App</RootNamespace>
+    <AssemblyName>CMPROYECTOSDESK</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <!-- Solo para System.Windows.Forms.NotifyIcon: es el icono de bandeja del propio
+         sistema, sin dependencias externas. El menú que despliega sí es WPF. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\cmproyectosdesk.ico</ApplicationIcon>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <SatelliteResourceLanguages>es;en</SatelliteResourceLanguages>
+    <!-- WFO0003 pide mover la configuración de PPP del manifiesto a ApplicationHighDpiMode.
+         Esa propiedad es de WinForms; aquí la interfaz real es WPF y necesita PerMonitorV2
+         declarado en el manifiesto antes de que arranque el proceso. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <!-- La documentación XML de los paquetes no pinta nada en la publicación: solo del
+         WebView2 son 800 kB que acabarían dentro del instalador sin servir para nada. -->
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Serilog.Extensions.Hosting" />
+    <PackageReference Include="Serilog.Sinks.Debug" />
+    <PackageReference Include="Serilog.Sinks.File" />
+    <PackageReference Include="WPF-UI" />
+    <PackageReference Include="Microsoft.Web.WebView2" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- El icono va también como recurso de WPF para poder cargarlo en el área de
+         notificación en el tamaño que pida el escalado del equipo. -->
+    <Resource Include="Assets\cmproyectosdesk.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CMPROYECTOSDESK.Application\CMPROYECTOSDESK.Application.csproj" />
+    <ProjectReference Include="..\CMPROYECTOSDESK.Domain\CMPROYECTOSDESK.Domain.csproj" />
+    <ProjectReference Include="..\CMPROYECTOSDESK.Persistence\CMPROYECTOSDESK.Persistence.csproj" />
+    <ProjectReference Include="..\CMPROYECTOSDESK.WindowsIntegration\CMPROYECTOSDESK.WindowsIntegration.csproj" />
+  </ItemGroup>
+
+</Project>

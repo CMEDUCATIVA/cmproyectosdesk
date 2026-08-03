@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <RootNamespace>CMPROYECTOSDESK.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CMPROYECTOSDESK.Application\CMPROYECTOSDESK.Application.csproj" />
+    <ProjectReference Include="..\..\src\CMPROYECTOSDESK.Domain\CMPROYECTOSDESK.Domain.csproj" />
+    <ProjectReference Include="..\..\src\CMPROYECTOSDESK.Persistence\CMPROYECTOSDESK.Persistence.csproj" />
+    <ProjectReference Include="..\..\src\CMPROYECTOSDESK.WindowsIntegration\CMPROYECTOSDESK.WindowsIntegration.csproj" />
+    <ProjectReference Include="..\..\src\CMPROYECTOSDESK.App\CMPROYECTOSDESK.App.csproj" />
+  </ItemGroup>
+
+</Project>

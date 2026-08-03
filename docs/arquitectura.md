@@ -4,14 +4,14 @@
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  VinTree.App            WPF · MVVM · raíz de composición     │
+│  CMPROYECTOSDESK.App            WPF · MVVM · raíz de composición     │
 │  ┌────────────────────────────────────────────────────────┐  │
-│  │  VinTree.WindowsIntegration    todo el P/Invoke         │  │
-│  │  VinTree.Persistence           SQLite                   │  │
+│  │  CMPROYECTOSDESK.WindowsIntegration    todo el P/Invoke         │  │
+│  │  CMPROYECTOSDESK.Persistence           SQLite                   │  │
 │  │  ┌──────────────────────────────────────────────────┐   │  │
-│  │  │  VinTree.Application    contratos y lógica       │   │  │
+│  │  │  CMPROYECTOSDESK.Application    contratos y lógica       │   │  │
 │  │  │  ┌────────────────────────────────────────────┐  │   │  │
-│  │  │  │  VinTree.Domain    modelos y reglas puras  │  │   │  │
+│  │  │  │  CMPROYECTOSDESK.Domain    modelos y reglas puras  │  │   │  │
 │  │  │  └────────────────────────────────────────────┘  │   │  │
 │  │  └──────────────────────────────────────────────────┘   │  │
 │  └────────────────────────────────────────────────────────┘  │

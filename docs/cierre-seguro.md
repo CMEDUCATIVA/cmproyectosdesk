@@ -2,12 +2,12 @@
 
 ## El principio
 
-**VinTree nunca mata un proceso por su cuenta.** Cerrar un recurso envía `WM_CLOSE`, que es
+**CMPROYECTOSDESK nunca mata un proceso por su cuenta.** Cerrar un recurso envía `WM_CLOSE`, que es
 exactamente el mismo mensaje que Windows manda al pulsar la equis de la ventana. A partir
 de ahí decide la aplicación: puede cerrarse, puede preguntar si guardar los cambios, o
 puede negarse.
 
-Esto no es una precaución exagerada. VinTree existe para cerrar cosas en bloque —una rama
+Esto no es una precaución exagerada. CMPROYECTOSDESK existe para cerrar cosas en bloque —una rama
 entera, un espacio de trabajo completo— y una herramienta que cierra diez programas de
 golpe sin respetar sus diálogos de guardado destruiría trabajo del usuario en su primera
 semana de uso.
@@ -26,7 +26,7 @@ PostMessage(hwnd, WM_CLOSE)     ← no SendMessage
 ```
 
 **Se usa `PostMessage` y no `SendMessage`.** `SendMessage` no vuelve hasta que la ventana
-procesa el mensaje; si la aplicación abre un diálogo de «¿guardar cambios?», VinTree se
+procesa el mensaje; si la aplicación abre un diálogo de «¿guardar cambios?», CMPROYECTOSDESK se
 quedaría bloqueado esperando a que el usuario responda, con su propia interfaz congelada.
 
 Después se comprueba `IsWindow` cada 150 ms hasta agotar el tiempo configurado (8 segundos

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <RootNamespace>CMPROYECTOSDESK.WindowsIntegration</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- La interpretación del atajo y las constantes de Win32 son internas, pero conviene
+         probarlas: son puro cálculo y ahí es donde se cuelan los errores silenciosos. -->
+    <InternalsVisibleTo Include="CMPROYECTOSDESK.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CMPROYECTOSDESK.Application\CMPROYECTOSDESK.Application.csproj" />
+    <ProjectReference Include="..\CMPROYECTOSDESK.Domain\CMPROYECTOSDESK.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

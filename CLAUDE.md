@@ -48,7 +48,7 @@ terminado:
 
 ```bash
 grep -rn "DllImport" src --include=*.cs | grep -v NativeMethods      # debe salir vacío
-grep -rn "using System.Windows" src/VinTree.Domain src/VinTree.Application src/VinTree.Persistence
+grep -rn "using System.Windows" src/CMPROYECTOSDESK.Domain src/CMPROYECTOSDESK.Application src/CMPROYECTOSDESK.Persistence
 ```
 
 ## 4. Medir, no suponer

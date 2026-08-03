@@ -3,10 +3,10 @@
 ## Dónde y qué
 
 ```
-%LOCALAPPDATA%\VinTree\vintree.db
+%LOCALAPPDATA%\CMPROYECTOSDESK\cmproyectosdesk.db
 ```
 
-SQLite en modo WAL. Se guarda ahí y no junto al ejecutable para que VinTree funcione igual
+SQLite en modo WAL. Se guarda ahí y no junto al ejecutable para que CMPROYECTOSDESK funcione igual
 instalado en Archivos de programa que ejecutado en modo portable.
 
 ## Esquema
@@ -58,7 +58,7 @@ El versionado se apoya en `PRAGMA user_version`, que SQLite guarda en la cabecer
 propio archivo. No hace falta tabla de control ni ORM.
 
 ```
-src/VinTree.Persistence/Migrations/
+src/CMPROYECTOSDESK.Persistence/Migrations/
 ├── 001_esquema_inicial.sql
 └── 002_modos_de_navegador.sql
 ```

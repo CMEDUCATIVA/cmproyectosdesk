@@ -9,7 +9,7 @@ Windows tiene **dos** ajustes de tema independientes:
 | Modo de aplicaciones | Ventanas de programas | `AppsUseLightTheme` |
 | Modo de Windows | Barra de tareas, menú Inicio, centro de actividades | `SystemUsesLightTheme` |
 
-**VinTree sigue el modo del sistema**, no el de aplicaciones. El panel vive acoplado al
+**CMPROYECTOSDESK sigue el modo del sistema**, no el de aplicaciones. El panel vive acoplado al
 borde de la pantalla y se lee como parte del shell, no como una ventana más; seguir el otro
 ajuste hacía que contrastara con la barra de tareas en vez de combinar con ella.
 

@@ -13,7 +13,7 @@ Cada descarte responde a un caso concreto:
 |---|---|
 | `!IsWindowVisible` | No está en pantalla |
 | Título vacío | El usuario no podría identificarla en una lista |
-| `WS_EX_TOOLWINDOW` | Paletas y superficies auxiliares. **También excluye al propio panel de VinTree** |
+| `WS_EX_TOOLWINDOW` | Paletas y superficies auxiliares. **También excluye al propio panel de CMPROYECTOSDESK** |
 | `GetAncestor(GA_ROOTOWNER) != hwnd` | Es un diálogo o una ventana propiedad de otra; manda la principal |
 | `DWMWA_CLOAKED != 0` | Aplicación de la Tienda suspendida: sigue «visible» para Win32 pero no se ve |
 | Clase en la lista negra | `Shell_TrayWnd`, `Progman`, `WorkerW`, `Windows.UI.Core.CoreWindow`… |
@@ -31,7 +31,7 @@ elevación.
 
 **Si `OpenProcess` falla, la ventana se marca como elevada.** No es una suposición
 arbitraria: la causa práctica de ese fallo es que el proceso corre con más privilegios que
-VinTree. Ese dato viaja después hasta la interfaz, que avisa al usuario de que Windows no
+CMPROYECTOSDESK. Ese dato viaja después hasta la interfaz, que avisa al usuario de que Windows no
 permitirá minimizar ni cerrar esa ventana.
 
 ## Vincular y re-vincular

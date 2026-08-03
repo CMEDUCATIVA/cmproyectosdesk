@@ -15,7 +15,7 @@ entorno, exactamente igual que en su navegador de siempre.
 Lo único que queda en el equipo es la sesión del navegador, en:
 
 ```
-%LOCALAPPDATA%\VinTree\sesion-entorno\
+%LOCALAPPDATA%\CMPROYECTOSDESK\sesion-entorno\
 ```
 
 Cerrar sesión desde **Ajustes → Entorno común de datos → Sesión** borra esa carpeta. No hay

@@ -1,7 +1,7 @@
 # APIs de Windows utilizadas
 
 Todas las declaraciones están en un único archivo:
-`src/VinTree.WindowsIntegration/Native/NativeMethods.cs`. **Ningún otro archivo del
+`src/CMPROYECTOSDESK.WindowsIntegration/Native/NativeMethods.cs`. **Ningún otro archivo del
 proyecto declara `DllImport`**, de modo que esta lista es exactamente el contenido de esa
 clase y no puede quedarse desactualizada sin que se note.
 

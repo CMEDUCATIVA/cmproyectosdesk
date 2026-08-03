@@ -3,7 +3,7 @@
 ## Cómo se abre cada cosa
 
 `ShellResourceLauncher` usa `UseShellExecute` siempre que puede, que significa respetar las
-asociaciones del usuario. Si alguien abre los PDF con Acrobat y no con Edge, VinTree no
+asociaciones del usuario. Si alguien abre los PDF con Acrobat y no con Edge, CMPROYECTOSDESK no
 tiene por qué opinar.
 
 | Tipo | Cómo se abre |

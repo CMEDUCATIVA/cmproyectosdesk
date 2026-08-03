@@ -66,7 +66,7 @@ deja el árbol a medias, y no hay que cerrar la aplicación para que se conserve
 ## Desde fuera del panel
 
 Windows no transporta ventanas al arrastrar: transporta **datos**. Por eso arrastrar una
-ventana de navegador hasta el panel no produce ningún evento —no es que VinTree no escuche,
+ventana de navegador hasta el panel no produce ningún evento —no es que CMPROYECTOSDESK no escuche,
 es que no existe—, mientras que arrastrar una **pestaña** sí funciona.
 
 `DragDataReader` entiende cuatro formatos, del más específico al más genérico:

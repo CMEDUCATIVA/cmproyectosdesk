@@ -13,7 +13,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <!-- Nombre comercial. Los ensamblados y la carpeta de datos siguen llamándose VinTree
+    <!-- Nombre comercial. Los ensamblados y la carpeta de datos siguen llamándose CMPROYECTOSDESK
          para no dejar atrás la jerarquía de quien ya lo tenga instalado. -->
     <Product>CMPROYECTOSDESK</Product>
     <Company>CMproyectos</Company>

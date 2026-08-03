@@ -5,7 +5,7 @@ herramienta concreta.
 
 ## 1. Declarar el tipo
 
-`src/VinTree.Domain/Enums.cs`
+`src/CMPROYECTOSDESK.Domain/Enums.cs`
 
 ```csharp
 public enum ResourceType
@@ -20,7 +20,7 @@ cambiarlos reinterpretaría los recursos que el usuario ya tiene.
 
 ## 2. Reconocerlo
 
-`src/VinTree.Application/Services/ResourceFactory.cs`
+`src/CMPROYECTOSDESK.Application/Services/ResourceFactory.cs`
 
 ```csharp
 private static readonly Dictionary<string, ResourceType> TypesByExtension = new(...)
@@ -30,7 +30,7 @@ private static readonly Dictionary<string, ResourceType> TypesByExtension = new(
 };
 ```
 
-Y su prueba en `tests/VinTree.Tests/ResourceFactoryTests.cs`:
+Y su prueba en `tests/CMPROYECTOSDESK.Tests/ResourceFactoryTests.cs`:
 
 ```csharp
 [InlineData(@"C:\consultas\ventas.sql", ResourceType.DatabaseQuery)]
@@ -38,7 +38,7 @@ Y su prueba en `tests/VinTree.Tests/ResourceFactoryTests.cs`:
 
 ## 3. Darle icono
 
-`src/VinTree.App/ViewModels/NodeViewModel.cs`
+`src/CMPROYECTOSDESK.App/ViewModels/NodeViewModel.cs`
 
 ```csharp
 private static SymbolRegular IconForResource(ResourceType type) => type switch
@@ -54,7 +54,7 @@ el símbolo es el repliegue.
 
 ## 4. Decidir cómo se abre
 
-`src/VinTree.WindowsIntegration/ShellResourceLauncher.cs`
+`src/CMPROYECTOSDESK.WindowsIntegration/ShellResourceLauncher.cs`
 
 ```csharp
 return resource.ResourceType switch
@@ -71,7 +71,7 @@ la aplicación preferida que el usuario haya fijado— no hace falta tocar nada 
 
 ## 5. Decidir cómo se detecta que ya está abierto
 
-`src/VinTree.WindowsIntegration/OpenResourceLocator.cs`
+`src/CMPROYECTOSDESK.WindowsIntegration/OpenResourceLocator.cs`
 
 ```csharp
 private OpenResourceMatch? Find(WorkspaceResource resource) => resource.ResourceType switch
